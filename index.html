@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Almanaque Digital</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+    <div id="animated-background"></div>
+    <div class="main-container">
+        <h1>Almanaque Digital</h1>
+        <p class="subtitle">Interroga al conocimiento. El asistente te guiará.</p>
+        
+        <div class="app-interface"> 
+            <div id="folio-panel" class="frosted-glass">
+                <div id="image-upload-section">
+                    <label for="image-upload" style="font-weight:bold; color:var(--primary-color);">Sube tus imágenes:</label><br>
+                    <input type="file" id="image-upload" accept="image/*" multiple style="margin-top:10px;">
+                </div>
+
+                <div class="main-content-area">
+                    <div id="image-management-panel">
+                        <div id="pages-list-container" style="display: none;">
+                            <h3>Imágenes Subidas</h3>
+                            <div id="pages-list" class="drop-zone"></div>
+                        </div>
+                    </div>
+                    
+                    <div id="canvas-container" style="display:none;">
+                        <div id="mode-selection" style="margin-bottom: 20px;">
+                            <label style="font-weight:bold; color:var(--primary-color);">Elige un modo:</label>
+                            <div class="mode-buttons">
+                                <button class="mode-btn" data-mode="gallery">Galería</button>
+                                <button class="mode-btn" data-mode="calendar">Calendario</button>
+                                <button class="mode-btn" data-mode="collage">Collage</button>
+                            </div>
+                        </div>
+
+                        <div id="personalization-options" class="frosted-glass" style="margin-bottom:20px; text-align:center;">
+                            <h3>Personalizar Calendario</h3>
+                            <label>Color de Meses: <input type="color" id="month-color-picker"></label>
+                            <label>Color de Días: <input type="color" id="day-color-picker"></label>
+                        </div>
+
+                        <div id="gallery-view" class="mode-view">
+                            <div id="gallery-grid"></div>
+                        </div>
+
+                        <div id="calendar-view" class="mode-view" style="display: none;">
+                            <div id="calendar-annual-grid"></div>
+                        </div>
+
+                        <div id="collage-mode-view" class="mode-view" style="display: none;">
+                            <div id="collage-mode-grid"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="action-buttons" class="dropdown" style="margin-top: 20px; display: none;">
+                    <button id="download-btn" class="action-btn">Descargar ▼</button>
+                    <div id="download-options" class="dropdown-content">
+                        <button id="download-pdf-btn" class="dropdown-item">PDF</button>
+                        <button id="download-png-btn" class="dropdown-item">PNG</button>
+                        <button id="download-jpg-btn" class="dropdown-item">JPG</button>
+                    </div>
+                    <button id="clear-pages" class="action-btn">Limpiar todo</button>
+                </div>
+            </div>
+
+            <div id="assistant-panel" class="frosted-glass">
+                <div class="assistant-content">
+                    <h2>Asistente de Consulta</h2>
+                    <div id="chat-box">
+                        <div class="chat-message bot-message">
+                            ¡Bienvenido, Explorador! Estoy listo para ayudarte a crear tu almanaque.
+                        </div>
+                    </div>
+                    <div class="chat-input">
+                        <input type="text" id="user-input" placeholder="Escribe tu pregunta aquí...">
+                        <button id="send-btn">Enviar</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="styles-panel" class="frosted-glass">
+                <h2>Estilos Predefinidos</h2>
+                <div class="style-options">
+                    <button class="style-button" data-style="default">Clásico</button>
+                    <button class="style-button" data-style="dark-galaxy">Galaxia Oscura</button>
+                    <button class="style-button" data-style="vibrant-sunset">Atardecer Vibrante</button>
+                    <button class="style-button" data-style="pastel-pink">Rosa Pastel</button>
+                    <button class="style-button" data-style="pastel-yellow">Amarillo Pastel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="./js/script.js"></script>
+</body>
+</html>
